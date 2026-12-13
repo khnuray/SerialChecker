@@ -1,4 +1,4 @@
-    import java.util.Scanner;
+import java.util.Scanner;
 
 public class SerialChecker {
     public static void main(String[] args) {
@@ -9,14 +9,13 @@ public class SerialChecker {
         int[][] graph = new int[100][100];
         int n = 0, t = 0;
 
-
         Scanner sc = new Scanner(System.in);
         while (sc.hasNext()) {
             String input = sc.next();
             if (input.equals("T")) {
                 t++;
             } else {
-                
+                // Format: <time>,<TYPE>(<item>)
                 int comma = input.indexOf(',');
                 time[n] = Integer.parseInt(input.substring(0, comma).trim());
                 int open = input.indexOf('(', comma + 1);
@@ -28,7 +27,7 @@ public class SerialChecker {
             }
         }
 
-        // Find conflicts
+
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 if (time[i] < time[j]
@@ -40,7 +39,7 @@ public class SerialChecker {
             }
         }
 
-        // Find indirect connections
+   
         for (int k = 0; k < t; k++) {
             for (int i = 0; i < t; i++) {
                 for (int j = 0; j < t; j++) {
@@ -51,7 +50,7 @@ public class SerialChecker {
             }
         }
 
-        // Check for cycles
+
         for (int i = 0; i < t; i++) {
             if (graph[i][i] == 1) {
                 System.out.println("0");
@@ -61,5 +60,3 @@ public class SerialChecker {
         System.out.println("1");
     }
 }
-
-
